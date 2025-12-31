@@ -1,0 +1,101 @@
+{
+  "kind": "collectionType",
+  "collectionName": "users",
+  "info": {
+    "singularName": "user",
+    "pluralName": "users",
+    "displayName": "Users"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "role_type": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "client",
+        "vendeur",
+        "mediteur",
+        "admin",
+        "masterAdmin"
+      ]
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "reputation_score": {
+      "type": "integer",
+      "default": 0
+    },
+    "wallet_balance": {
+      "type": "decimal",
+      "default": 0
+    },
+    "accounts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::account.account",
+      "mappedBy": "owned_by"
+    },
+    "shop_offers": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::shop-offer.shop-offer",
+      "mappedBy": "created_by_mediator"
+    },
+    "orders_as_buyer": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::order.order",
+      "mappedBy": "buyer"
+    },
+    "orders_as_mediator": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::order.order",
+      "mappedBy": "mediator"
+    },
+    "posts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post.post",
+      "mappedBy": "author"
+    },
+    "sent_mediation_invitations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::mediation-invitation.mediation-invitation",
+      "mappedBy": "sender"
+    },
+    "mediated_invitations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::mediation-invitation.mediation-invitation",
+      "mappedBy": "mediator"
+    },
+    "received_mediation_invitations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::mediation-invitation.mediation-invitation",
+      "mappedBy": "target_party"
+    },
+    "authored_reviews": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::review-rating.review-rating",
+      "mappedBy": "author"
+    },
+    "received_reviews": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::review-rating.review-rating",
+      "mappedBy": "target_user"
+    },
+    "avatar_url": {
+      "type": "string"
+    }
+  }
+}

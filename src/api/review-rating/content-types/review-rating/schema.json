@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "review-ratings",
+  "info": {
+    "singularName": "review-rating",
+    "pluralName": "review-ratings",
+    "displayName": "Review Rating"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "score": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 5
+    },
+    "comment": {
+      "type": "text"
+    },
+    "verification_tag": {
+      "type": "enumeration",
+      "enum": [
+        "verified_purchase",
+        "verified_mediation",
+        "community_review"
+      ]
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "review_ratings"
+    },
+    "author": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::user.user",
+      "inversedBy": "authored_reviews"
+    },
+    "target_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::user.user",
+      "inversedBy": "received_reviews"
+    }
+  }
+}

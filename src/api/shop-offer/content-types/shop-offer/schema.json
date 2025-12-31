@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shop-offers",
+  "info": {
+    "singularName": "shop-offer",
+    "pluralName": "shop-offers",
+    "displayName": "Shop Offer"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "offer_description": {
+      "type": "text",
+      "required": true
+    },
+    "unit_price": {
+      "type": "decimal",
+      "required": true
+    },
+    "coins_quantity": {
+      "type": "integer",
+      "required": true
+    },
+    "item_type": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "diamonds",
+        "uc",
+        "gold",
+        "skin_bundle"
+      ]
+    },
+    "stock_limit": {
+      "type": "integer"
+    },
+    "sold_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "expiration_date": {
+      "type": "datetime"
+    },
+    "created_by_mediator": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::user.user",
+      "inversedBy": "shop_offers"
+    },
+    "orders": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::order.order",
+      "mappedBy": "shop_offer"
+    },
+    "offer_banner_url": {
+      "type": "string"
+    }
+  }
+}

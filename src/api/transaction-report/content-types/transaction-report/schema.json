@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "transaction-reports",
+  "info": {
+    "singularName": "transaction-report",
+    "pluralName": "transaction-reports",
+    "displayName": "Transaction Report"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "report_summary": {
+      "type": "string",
+      "required": true
+    },
+    "detailed_log": {
+      "type": "blocks"
+    },
+    "final_verdict": {
+      "type": "enumeration",
+      "enum": [
+        "successful",
+        "fraud_detected",
+        "refund_issued"
+      ]
+    },
+    "order": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::order.order",
+      "inversedBy": "transaction_report"
+    },
+    "attachments_url": {
+      "type": "string"
+    }
+  }
+}

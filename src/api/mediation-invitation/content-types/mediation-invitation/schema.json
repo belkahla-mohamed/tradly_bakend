@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mediation-invitations",
+  "info": {
+    "singularName": "mediation-invitation",
+    "pluralName": "mediation-invitations",
+    "displayName": "Mediation Invitation"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "invitation_code": {
+      "type": "uid",
+      "required": true
+    },
+    "service_type": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "account_transfer",
+        "item_exchange",
+        "security_check"
+      ]
+    },
+    "escrow_fee": {
+      "type": "decimal"
+    },
+    "mediation_terms": {
+      "type": "text"
+    },
+    "sender": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::user.user",
+      "inversedBy": "sent_mediation_invitations"
+    },
+    "mediator": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::user.user",
+      "inversedBy": "mediated_invitations"
+    },
+    "target_party": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::user.user",
+      "inversedBy": "received_mediation_invitations"
+    }
+  }
+}
